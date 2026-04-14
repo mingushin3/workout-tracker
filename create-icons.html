@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head><title>Icon Generator</title></head>
+<body>
+<script>
+// Open this file in a browser to generate icons, then right-click save each canvas
+const sizes = [72, 192, 512];
+sizes.forEach(size => {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  // Background
+  ctx.fillStyle = '#0f0f0f';
+  ctx.beginPath();
+  const r = size * 0.18;
+  ctx.moveTo(r, 0);
+  ctx.lineTo(size - r, 0);
+  ctx.quadraticCurveTo(size, 0, size, r);
+  ctx.lineTo(size, size - r);
+  ctx.quadraticCurveTo(size, size, size - r, size);
+  ctx.lineTo(r, size);
+  ctx.quadraticCurveTo(0, size, 0, size - r);
+  ctx.lineTo(0, r);
+  ctx.quadraticCurveTo(0, 0, r, 0);
+  ctx.closePath();
+  ctx.fill();
+
+  // Dumbbell
+  ctx.fillStyle = '#22c55e';
+  const cx = size / 2, cy = size / 2;
+  const barW = size * 0.44, barH = size * 0.09;
+  const pw = size * 0.11, ph = size * 0.36;
+
+  ctx.fillRect(cx - barW/2, cy - barH/2, barW, barH);
+
+  const rr = size * 0.04;
+  [[cx - barW/2 - pw, cy - ph/2], [cx + barW/2, cy - ph/2]].forEach(([x, y]) => {
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + pw - rr, y);
+    ctx.quadraticCurveTo(x + pw, y, x + pw, y + rr);
+    ctx.lineTo(x + pw, y + ph - rr);
+    ctx.quadraticCurveTo(x + pw, y + ph, x + pw - rr, y + ph);
+    ctx.lineTo(x + rr, y + ph);
+    ctx.quadraticCurveTo(x, y + ph, x, y + ph - rr);
+    ctx.lineTo(x, y + rr);
+    ctx.quadraticCurveTo(x, y, x + rr, y);
+    ctx.closePath();
+    ctx.fill();
+  });
+
+  // Download
+  const a = document.createElement('a');
+  a.download = `icon-${size}.png`;
+  a.href = canvas.toDataURL();
+  a.textContent = `Download icon-${size}.png`;
+  document.body.appendChild(a);
+  document.body.appendChild(document.createElement('br'));
+  document.body.appendChild(canvas);
+  document.body.appendChild(document.createElement('br'));
+});
+</script>
+</body>
+</html>

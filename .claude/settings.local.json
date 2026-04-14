@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run:*)",
+      "Bash(dir \"C:\\\\Users\\\\aimsb\\\\workout-tracker\\\\node_modules\\\\date-fns\\\\locale\" /b)",
+      "Bash(findstr /i \"ko\")"
+    ]
+  }
+}
